@@ -32,8 +32,14 @@ build/
 ### VS Code ###
 .vscode/
 /src/main/resources/application-localhost.properties
-
+/src/main/resources/application-local.properties
 
 *.tsv
 *.log
 *.bad
+
+### OpenCode ###
+.opencode/
+opencode.json
+
+/bacon

@@ -1,7 +1,9 @@
 package fr.abes.cerclebaconapi.security;
 
+import fr.abes.cerclebaconapi.config.AuthenticationProperties;
 import fr.abes.cerclebaconapi.exception.WsAuthException;
 import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
@@ -29,17 +31,11 @@ import java.util.Objects;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class CustomAuthenticationManager implements AuthenticationManager {
 
     private final AuthenticationEventPublisher authenticationEventPublisher;
-
-    @Value("${wsAuthSudoc.url}")
-    String urlWsAuthSudoc;
-
-    public CustomAuthenticationManager(AuthenticationEventPublisher authenticationEventPublisher) {
-        this.authenticationEventPublisher = authenticationEventPublisher;
-    }
-
+    private final AuthenticationProperties authenticationProperties;
 
     @Override
     public Authentication authenticate(@NonNull Authentication authentication)
@@ -79,7 +75,7 @@ public class CustomAuthenticationManager implements AuthenticationManager {
             restTemplate.getMessageConverters()
                     .addFirst(new StringHttpMessageConverter(StandardCharsets.UTF_8));
             HttpEntity<String> entity = new HttpEntity<>(requestJson, headers);
-            User user = restTemplate.postForObject(this.urlWsAuthSudoc, entity, User.class);
+            User user = restTemplate.postForObject(this.authenticationProperties.url(), entity, User.class);
             if (user == null) {
                 throw new WsAuthException("L'authentification a échoué : réponse vide du service.");
             }

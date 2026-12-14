@@ -29,7 +29,7 @@ public class FileController {
 
     private final FileNamingService fileNamingService;
 
-    @Value("${path.toLoad}")
+    @Value("${path.to-load}")
     private String pathToLoad;
 
     public FileController(FileNamingService fileNamingService) {
